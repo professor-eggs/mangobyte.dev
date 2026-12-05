@@ -1,0 +1,22 @@
+{
+  "name": "mangobyte-desktop",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "@effect/ui": "https://pkg.pr.new/Effect-TS/ui/@effect/ui@9a74c82",
+    "effect": "4.1.6",
+    "markdown-it": "14.1.0"
+  },
+  "devDependencies": {
+    "@effect/platform-node": "4.1.6",
+    "@effect/ui-devtools": "https://pkg.pr.new/Effect-TS/ui/@effect/ui-devtools@9a74c82",
+    "@effect/ui-kit": "https://pkg.pr.new/Effect-TS/ui/@effect/ui-kit@9a74c82",
+    "vite": "8.3.6",
+    "wrangler": "4.171.0"
+  }
+}
