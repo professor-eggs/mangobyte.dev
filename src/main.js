@@ -193,7 +193,7 @@ function windowView(h, state, id, index, count) {
         ),
     );
 }
-const Desktop = Html.component({ name: "NightTide", model, message: M }).make({
+const Desktop = Html.component({ name: "MangoByte", model, message: M }).make({
   init: () => ({
     windows: ["home", "projects"],
     active: "home",
@@ -232,13 +232,22 @@ const Desktop = Html.component({ name: "NightTide", model, message: M }).make({
         })
         .on("click", M.Open({ id }))
         .children(icon(h, id), h.span.children(label(id)));
+    const folders = entries.get("").children.filter((id) => id !== "home");
     return h.div.attr("id", "device").children(
       h.header
         .class("controls")
         .children(
           h.div.class("brand").children(icon(h, "home"), "MangoByte"),
           h.span.class("path").children("~/workstation"),
+          h.label.children("Theme", h.select.attr("id", "theme").children(
+            h.option.attr("value", "solar").children("Solarized Light"),
+            h.option.attr("value", "latte").children("Latte"),
+            h.option.attr("value", "day").children("Daylight"),
+          )),
         ),
+      h.nav.class("folder-nav").attr("aria-label", "Browse folders").children(
+        ...["home", ...folders].map((id) => tab(id, "folder-link")),
+      ),
       h.div.attr("id", "desktop").children(
         h.nav
           .class("switcher")
@@ -283,7 +292,7 @@ const Desktop = Html.component({ name: "NightTide", model, message: M }).make({
                   .children(
                     ...[
                       "home",
-                      ...entries.get("").children.filter((id) => id !== "home"),
+                      ...folders,
                       "vault",
                     ].map((id) => tab(id, "place")),
                   ),
@@ -294,7 +303,7 @@ const Desktop = Html.component({ name: "NightTide", model, message: M }).make({
         h.button
           .attrs({ id: "start", "aria-expanded": String(state.menu) })
           .on("click", M.Menu())
-          .children(icon(h, "home"), "Start"),
+          .children(icon(h, "home"), "Browse folders"),
         h.div
           .attr("id", "tasks")
           .children(
@@ -319,6 +328,9 @@ function split(value) {
   document.body.style.setProperty("--other", 100 - ratio + "fr");
   document.querySelector("#divider").value = ratio;
 }
+document.addEventListener("change", (event) => {
+  if (event.target.id === "theme") document.body.dataset.palette = event.target.value;
+});
 document.addEventListener("input", (e) => {
   if (e.target.id === "divider") split(Number(e.target.value));
 });
