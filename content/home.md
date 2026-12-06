@@ -4,4 +4,4 @@ Xavier Lloyd · Jamaica
 
 ![A vintage workstation with a mango on its monitor](workstation.png)
 
-I build integrations, design networks and start side projects. Some of them even get finished.
+I do software development (primarily backend and integrations) and network security consulting (Cisco, Fortinet, and whatever else I get my hands on). I love a good side quest, I'll occasionally finish one of them.
