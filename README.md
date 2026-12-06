@@ -4,7 +4,7 @@
 [![Node.js 24](https://img.shields.io/badge/Node.js-24-417E38?logo=nodedotjs&logoColor=white)](./.node-version)
 [![Built with Vite](https://img.shields.io/badge/Built_with-Vite-646CFF?logo=vite&logoColor=white)](./package.json)
 
-MangoByte is Xavier Lloyd’s personal site, laid out like a desktop computer. Open a folder to explore side projects, networking notes, tabletop games and the bookshelf. Effect UI manages the windows and mobile tabs, and Vite builds the static site.
+MangoByte is Xavier Lloyd’s personal site, laid out like a desktop computer. Open a folder to explore side projects, networking notes, tabletop games and the bookshelf. Effect UI manages the windows and tabs, and Vite builds the static site.
 
 **[Visit MangoByte ↗](https://mangobyte-dev.professor-eggs.workers.dev)**
 
