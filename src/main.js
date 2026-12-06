@@ -239,11 +239,6 @@ const Desktop = Html.component({ name: "MangoByte", model, message: M }).make({
         .children(
           h.div.class("brand").children(icon(h, "home"), "MangoByte"),
           h.span.class("path").children("~/workstation"),
-          h.label.children("Theme", h.select.attr("id", "theme").children(
-            h.option.attr("value", "solar").children("Solarized Light"),
-            h.option.attr("value", "latte").children("Latte"),
-            h.option.attr("value", "day").children("Daylight"),
-          )),
         ),
       h.nav.class("folder-nav").attr("aria-label", "Browse folders").children(
         ...["home", ...folders].map((id) => tab(id, "folder-link")),
@@ -327,9 +322,6 @@ function split(value) {
   document.body.style.setProperty("--other", 100 - ratio + "fr");
   document.querySelector("#divider").value = ratio;
 }
-document.addEventListener("change", (event) => {
-  if (event.target.id === "theme") document.body.dataset.palette = event.target.value;
-});
 document.addEventListener("input", (e) => {
   if (e.target.id === "divider") split(Number(e.target.value));
 });

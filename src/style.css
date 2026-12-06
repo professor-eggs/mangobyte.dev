@@ -28,69 +28,36 @@ body {
   flex-direction: column;
   background: var(--desk);
 }
+/* FlatUI palette */
 body {
-  --ink: #243e43;
-  --muted: #465e60;
-  --paper: #fffbf0;
-  --panel: #eee8d5;
-  --tint: #f6f0df;
-  --desk: #e5dfc9;
-  --dots: #c6bea3;
-  --line: #b1a98f;
-  --edge: #fffcf0;
-  --shadow: #89826e;
-  --bar: #00625c;
-  --bar2: #cde8dd;
-  --light: #dceee4;
-  --art: #f5e9bc;
-  --artdot: #dcce9e;
-}
-body[data-palette="latte"] {
-  --ink: #312f49;
-  --muted: #514e68;
-  --paper: #fbfaff;
-  --panel: #e9e7f1;
-  --tint: #f2eff8;
-  --desk: #e3dfed;
-  --dots: #c7c0d5;
-  --line: #b5adca;
-  --edge: #fffcfe;
-  --shadow: #888099;
-  --bar: #613799;
-  --bar2: #e4d9fa;
-  --light: #ece3fa;
-  --art: #f0e6fc;
-  --artdot: #d7c7e7;
-}
-body[data-palette="day"] {
-  --ink: #21374c;
-  --muted: #435a70;
-  --paper: #f8fcff;
-  --panel: #e1ebf2;
-  --tint: #eff5fa;
-  --desk: #d8e6ef;
-  --dots: #b7cbd8;
-  --line: #a1b7c5;
-  --edge: #f8fcff;
-  --shadow: #778e9f;
-  --bar: #18578c;
-  --bar2: #cce3f8;
-  --light: #e2effa;
-  --art: #e0f1f3;
-  --artdot: #bdd9de;
+  --ink: #333333;
+  --muted: #555555;
+  --accent: #ae4600;
+  --paper: #ffffff;
+  --panel: #f3f3f3;
+  --tint: #f8f8f8;
+  --desk: #e6e6e6;
+  --dots: #d3d3d3;
+  --line: #bdbdbd;
+  --edge: #ffffff;
+  --shadow: #888888;
+  --bar: #006cae;
+  --status: #007acc;
+  --bar2: #e3f0f4;
+  --light: #e8f4f5;
+  --art: #f3f3f3;
+  --artdot: #d3d3d3;
+  --chrome: #2c2c2c;
 }
 button,
-select,
 input {
   font: inherit;
   color: inherit;
 }
-button,
-select {
+button {
   cursor: pointer;
 }
 button:focus-visible,
-select:focus-visible,
 input:focus-visible,
 a:focus-visible,
 [tabindex]:focus-visible,
@@ -104,7 +71,6 @@ footer,
 .raised,
 .article button,
 #preview,
-select,
 .task,
 #start,
 .back,
@@ -115,6 +81,10 @@ select,
   box-shadow: inset 0 -1px var(--shadow);
 }
 .controls {
+  background: var(--chrome);
+  color: #fff;
+  border-color: var(--chrome) var(--chrome) var(--shadow) var(--chrome);
+  box-shadow: none;
   z-index: 6;
   padding: 8px clamp(10px, 2vw, 30px);
   display: flex;
@@ -136,18 +106,9 @@ select,
   width: 27px;
   image-rendering: pixelated;
 }
-.controls label {
-  display: flex;
-  align-items: center;
-  gap: 6px;
-}
-select,
 #preview {
   font-size: 16px;
   padding: 4px 9px;
-}
-select {
-  background: var(--paper);
 }
 #preview[aria-pressed="true"] {
   background: var(--light);
@@ -272,7 +233,8 @@ footer img,
 }
 .statusline {
   font-size: 14px;
-  color: var(--muted);
+  color: #fff;
+  background: var(--status);
   padding: 4px 8px;
   display: flex;
   justify-content: space-between;
@@ -323,6 +285,7 @@ footer img,
   color: var(--muted);
 }
 .kicker {
+  color: var(--accent);
   margin: 0 0 6px;
   text-transform: uppercase;
   font-weight: bold;
@@ -757,15 +720,6 @@ body[data-layout="tabs"] [data-action="max"] {
   #preview {
     display: none;
   }
-  .controls label {
-    font-size: 13px;
-    gap: 3px;
-  }
-  select {
-    font-size: 15px;
-    padding: 5px 3px;
-    min-height: 37px;
-  }
 }
 
 .path,
@@ -846,12 +800,6 @@ footer img,
 @media (max-width: 390px) {
   .controls {
     gap: 5px;
-  }
-  .controls select {
-    max-width: 98px;
-  }
-  .controls label {
-    gap: 2px;
   }
   .controls .brand {
     font-size: 15px;
