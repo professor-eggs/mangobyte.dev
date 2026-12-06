@@ -29,21 +29,3 @@ The first session went a little sideways.
 ```
 
 The first heading is the window title. The first paragraph is the summary. Everything after that is the post body. For projects you can add sections for motivation or why you paused whenever you have something to say. Files in this repository are public. The playful locked folder is a puzzle.
-
-## Deploy with Cloudflare Workers Builds
-
-Deploy a copy to your own Cloudflare account.
-
-[![Deploy to Cloudflare](https://deploy.workers.cloudflare.com/button)](https://deploy.workers.cloudflare.com/?url=https://github.com/professor-eggs/mangobyte.dev)
-
-For a manual setup, use the following build settings.
-
-1. In Workers & Pages, create a Worker from GitHub and grant Cloudflare access to **professor-eggs/mangobyte.dev**.
-2. Name the Worker **mangobyte** to match `wrangler.jsonc`. Select **main** as the production branch and the repository root as the working directory.
-3. Use **npm run build** as the build command and **npx wrangler deploy** as the deploy command. If a Node version is requested, use the version in `.node-version`.
-4. Save and deploy, then open the assigned workers.dev URL. Each subsequent push to main, including a merged pull request, publishes a successful build automatically.
-5. When ready to replace the current homepage, add **mangobyte.dev** under the Worker's **Settings → Domains & Routes → Custom Domain**. Review the existing apex DNS record during cutover.
-
-`wrangler.jsonc` serves the files in `dist/` directly. No application server or database is required. To check the asset deployment locally, run `npm run build` followed by `npx wrangler deploy --dry-run`.
-
-[Workers Builds](https://developers.cloudflare.com/workers/ci-cd/builds/) · [Static asset pricing](https://developers.cloudflare.com/workers/static-assets/billing-and-limitations/)
