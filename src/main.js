@@ -318,7 +318,6 @@ const Desktop = Html.component({ name: "MangoByte", model, message: M }).make({
 function resize() {
   const small = matchMedia("(max-width:710px)").matches;
   document.body.classList.toggle("compact", small);
-  document.body.dataset.layout = small ? "tabs" : "tile";
 }
 resize();
 matchMedia("(max-width:710px)").addEventListener("change", resize);
