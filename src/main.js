@@ -240,6 +240,8 @@ const Desktop = Html.component({ name: "MangoByte", model, message: M }).make({
           h.div.class("brand").children(icon(h, "home"), "MangoByte"),
           h.span.class("path").children("~/workstation"),
           h.label.children("Theme", h.select.attr("id", "theme").children(
+            h.option.attr("value", "one-light").children("Atom One Light"),
+            h.option.attr("value", "flatui").children("FlatUI"),
             h.option.attr("value", "solar").children("Solarized Light"),
             h.option.attr("value", "latte").children("Latte"),
             h.option.attr("value", "day").children("Daylight"),

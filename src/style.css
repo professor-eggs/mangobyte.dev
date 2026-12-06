@@ -45,6 +45,56 @@ body {
   --art: #f5e9bc;
   --artdot: #dcce9e;
 }
+body[data-palette="one-light"] {
+  --ink: #383a42;
+  --muted: #58606a;
+  --paper: #fafafa;
+  --panel: #eaeaeb;
+  --tint: #f2f2f3;
+  --desk: #dbdbdc;
+  --dots: #c5c6ca;
+  --line: #b9bcc3;
+  --edge: #fff;
+  --shadow: #969aa3;
+  --bar: #285cbd;
+  --bar2: #e6ebf8;
+  --light: #eaf0fc;
+  --art: #f4f4f5;
+  --artdot: #d7d8dc;
+  --syntax: #a626a4;
+}
+body[data-palette="flatui"] {
+  --ink: #333;
+  --muted: #575757;
+  --paper: #fff;
+  --panel: #f3f3f3;
+  --tint: #fafafa;
+  --desk: #e6e6e6;
+  --dots: #d3d3d3;
+  --line: #bdbdbd;
+  --edge: #fff;
+  --shadow: #888;
+  --bar: #006cae;
+  --bar2: #e3f0f4;
+  --light: #e8f4f5;
+  --art: #f3f3f3;
+  --artdot: #d2dddd;
+  --syntax: #ae4600;
+}
+body[data-palette="flatui"] .controls {
+  background: #2c2c2c;
+  color: #fff;
+}
+body[data-palette="flatui"] select {
+  color: var(--ink);
+}
+body[data-palette="flatui"] .statusline {
+  background: #007acc;
+  color: #fff;
+}
+body[data-palette="flatui"] .file-row b {
+  color: #266e78;
+}
 body[data-palette="latte"] {
   --ink: #312f49;
   --muted: #514e68;
@@ -323,6 +373,7 @@ footer img,
   color: var(--muted);
 }
 .kicker {
+  color: var(--syntax, var(--muted));
   margin: 0 0 6px;
   text-transform: uppercase;
   font-weight: bold;
@@ -848,7 +899,7 @@ footer img,
     gap: 5px;
   }
   .controls select {
-    max-width: 98px;
+    max-width: 145px;
   }
   .controls label {
     gap: 2px;
