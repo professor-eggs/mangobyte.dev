@@ -1,6 +1,12 @@
 # MangoByte
 
-Xavier Lloyd’s Night Tide workstation. Effect UI manages the windows, the Start menu and the mobile tabs. Vite builds an entirely static site.
+[![Cloudflare Workers](https://img.shields.io/badge/Cloudflare-Workers-F38020?logo=cloudflare&logoColor=white)](https://mangobyte-dev.professor-eggs.workers.dev)
+[![Node.js 24](https://img.shields.io/badge/Node.js-24-417E38?logo=nodedotjs&logoColor=white)](./.node-version)
+[![Built with Vite](https://img.shields.io/badge/Built_with-Vite-646CFF?logo=vite&logoColor=white)](./package.json)
+
+MangoByte is Xavier Lloyd’s personal site, laid out like a desktop computer. Open a folder to explore side projects, networking notes, tabletop games and the bookshelf. Effect UI manages the windows and mobile tabs, and Vite builds the static site.
+
+**[Visit MangoByte ↗](https://mangobyte-dev.professor-eggs.workers.dev)**
 
 ## Run locally
 
@@ -25,6 +31,12 @@ The first session went a little sideways.
 The first heading is the window title. The first paragraph is the summary. Everything after that is the post body. For projects you can add sections for motivation or why you paused whenever you have something to say. Files in this repository are public. The playful locked folder is a puzzle.
 
 ## Deploy with Cloudflare Workers Builds
+
+Deploy a copy to your own Cloudflare account.
+
+[![Deploy to Cloudflare](https://deploy.workers.cloudflare.com/button)](https://deploy.workers.cloudflare.com/?url=https://github.com/professor-eggs/mangobyte.dev)
+
+For a manual setup, use the following build settings.
 
 1. In Workers & Pages, create a Worker from GitHub and grant Cloudflare access to **professor-eggs/mangobyte.dev**.
 2. Name the Worker **mangobyte** to match `wrangler.jsonc`. Select **main** as the production branch and the repository root as the working directory.
