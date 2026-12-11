@@ -102,9 +102,19 @@ function tileContent(h, id, state) {
       );
   if (id === "home")
     return h.section.class("welcome").children(
-      h.div
-        .class("picture")
-        .children(renderNode(h, entry.doc.querySelector("img"))),
+      h.div.class("picture").children(
+        h.div.class("monitor").children(
+          renderNode(h, entry.doc.querySelector("img")),
+          h.div
+            .class("screen-mango")
+            .attr("aria-hidden", "true")
+            .children(
+              h.div
+                .class("spin")
+                .children(...[0, 1, 2, 3, 4].map(() => h.span)),
+            ),
+        ),
+      ),
       h.div.class("intro").children(
         h.p.class("kicker").children(entry.summary),
         h.h1.children(entry.title),

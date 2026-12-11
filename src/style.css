@@ -259,11 +259,50 @@ footer img,
   background-image: radial-gradient(var(--artdot) 0.85px, transparent 1px);
   background-size: 4px 4px;
 }
-.picture img {
-  width: clamp(160px, 19vw, 285px);
+.monitor {
+  position: relative;
   max-width: 82%;
+}
+.picture img {
+  display: block;
+  width: clamp(160px, 19vw, 285px);
+  max-width: 100%;
   image-rendering: pixelated;
   position: relative;
+}
+/* Sunset mango revolving on the workstation screen (20x20 sprite, 190x146 image) */
+.screen-mango {
+  position: absolute;
+  left: 37.37%;
+  top: 23.97%;
+  width: 10.53%;
+  height: 13.7%;
+  perspective: 120px;
+}
+.screen-mango .spin {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  transform-style: preserve-3d;
+  animation: mango-spin 6s linear infinite;
+}
+.screen-mango span {
+  position: absolute;
+  inset: 0;
+  background: url(/assets/mango.svg) center / 100% 100% no-repeat;
+  image-rendering: pixelated;
+  filter: brightness(0.55);
+}
+.screen-mango span:nth-child(1) { transform: translateZ(-3px); filter: none; }
+.screen-mango span:nth-child(2) { transform: translateZ(-2.25px); }
+.screen-mango span:nth-child(3) { transform: translateZ(-1.5px); }
+.screen-mango span:nth-child(4) { transform: translateZ(-0.75px); }
+.screen-mango span:nth-child(5) { transform: translateZ(0); filter: none; }
+@keyframes mango-spin {
+  to { transform: rotateY(360deg); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .screen-mango .spin { animation: none; }
 }
 .intro,
 .directory,
