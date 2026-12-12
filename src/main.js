@@ -104,7 +104,31 @@ function tileContent(h, id, state) {
     return h.section.class("welcome").children(
       h.div
         .class("picture")
-        .children(renderNode(h, entry.doc.querySelector("img"))),
+        .children(
+          h.div
+            .class("monitor")
+            .children(
+              renderNode(h, entry.doc.querySelector("img")),
+              h.div
+                .class("screen")
+                .attr("aria-hidden", "true")
+                .children(
+                  h.div
+                    .class("mango-spin")
+                    .children(
+                      ...[0, 1, 2, 3, 4].map((depth) =>
+                        h.img
+                          .class(depth % 4 ? "layer" : "layer face")
+                          .attrs({
+                            src: "/assets/mango-sunset.svg",
+                            alt: "",
+                            style: "--depth:" + depth,
+                          }),
+                      ),
+                    ),
+                ),
+            ),
+        ),
       h.div.class("intro").children(
         h.p.class("kicker").children(entry.summary),
         h.h1.children(entry.title),
