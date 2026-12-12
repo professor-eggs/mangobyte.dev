@@ -890,3 +890,61 @@ body[data-layout="tabs"] .tb-btn[title="Maximise"] {
   .folder-nav { gap: 4px; padding: 6px; }
   .folder-link { padding: 5px 8px; font-size: 15px; }
 }
+
+/* Sunset mango spinning on the workstation monitor */
+.picture .monitor {
+  position: relative;
+  max-width: 82%;
+  line-height: 0;
+}
+.picture .monitor > img {
+  display: block;
+  max-width: 100%;
+}
+/* Dark glass of the monitor in workstation.png (190×146): x 54–109, y 31–60 */
+.picture .screen {
+  position: absolute;
+  left: 28.42%;
+  top: 21.23%;
+  width: 28.95%;
+  height: 20.55%;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  perspective: 300px;
+  container-type: size;
+}
+.mango-spin {
+  position: relative;
+  height: 76cqh;
+  aspect-ratio: 1;
+  transform-style: preserve-3d;
+  animation: mango-spin 6s linear infinite;
+}
+.picture .screen .layer {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  max-width: none;
+  height: 100%;
+  image-rendering: pixelated;
+  /* Five stacked slices give the flat sprite some thickness as it turns */
+  transform: translateZ(calc((var(--depth) - 4) * 1.4cqh));
+  filter: brightness(0.55);
+}
+.picture .screen .face {
+  filter: none;
+}
+@keyframes mango-spin {
+  from {
+    transform: rotateY(0deg);
+  }
+  to {
+    transform: rotateY(360deg);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .mango-spin {
+    animation: none;
+  }
+}
